@@ -605,7 +605,7 @@ h2.stamp {
 }
 .chip--pedir { background: var(--red-soft); color: var(--red); }
 .chip--justa { background: var(--amber-soft); color: var(--amber-ink); }
-.chip--bien { background: var(--green-soft); color: var(--green); }
+.chip--bien { background: var(--green-soft); color: #1d5e32; }
 .count--pedir { color: var(--red); }
 .count--justa { color: var(--amber-ink); }
 .empty { padding: 18px; text-align: center; color: var(--ink-soft); }
