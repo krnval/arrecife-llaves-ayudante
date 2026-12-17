@@ -1,0 +1,7 @@
+# GitHub Pages: publicar solo la web, no las notas de trabajo
+exclude:
+  - PRODUCT.md
+  - DESIGN.md
+  - og/
+  - .impeccable/
+  - README.md

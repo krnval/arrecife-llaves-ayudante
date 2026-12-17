@@ -1,0 +1,10 @@
+.impeccable/review/
+.impeccable/mocks/
+.impeccable/questions/
+.impeccable/config.local.json
+.impeccable/hook.cache.json
+
+# notas de trabajo: se quedan en el ordenador, no en el repo público
+PRODUCT.md
+DESIGN.md
+.impeccable/

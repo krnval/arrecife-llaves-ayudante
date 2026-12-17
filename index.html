@@ -1,0 +1,327 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Arrecife Llaves · Un ayudante para la oficina del taller</title>
+<meta name="description" content="Propuesta para la oficina de Arrecife Llaves: una IA en el ordenador del taller que prepara los WhatsApp, lee las facturas de los proveedores y avisa de lo que falta. Sage 50 sigue igual.">
+<meta name="theme-color" content="#1c4a73">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Un ayudante para la oficina del taller">
+<meta property="og:description" content="Mamá, papá: os lo explico aquí y lo podéis probar. Prepara los WhatsApp, lee las facturas y avisa de las llaves que faltan. Sage 50 sigue igual.">
+<meta property="og:image" content="https://krnval.github.io/arrecife-llaves-ayudante/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="assets/fonts/archivo-narrow-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/atkinson-hyperlegible-400-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+<a class="skip" href="#demo">Ir directo a la prueba</a>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-hook" viewBox="0 0 34 46">
+      <circle cx="17" cy="6" r="4.5" fill="#0b2236"/>
+      <path d="M17 6v22a7 7 0 0 0 14 0v-4" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"/>
+      <path d="M13.5 6.5 17 9l3.5-2.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="i-key" viewBox="0 0 60 150">
+      <circle cx="30" cy="30" r="24" fill="currentColor"/>
+      <circle cx="30" cy="30" r="18" fill="none" stroke="#000" stroke-opacity="0.18" stroke-width="1.5"/>
+      <circle cx="30" cy="22" r="7" fill="#12324f"/>
+      <path d="M22 52H38V132L30 145L22 132V124L15 118L22 112V100L13 94L22 88V76L16 70L22 64Z" fill="currentColor" stroke="#000" stroke-opacity="0.22" stroke-width="1.2" stroke-linejoin="round"/>
+      <path d="M31 58V128" stroke="#000" stroke-opacity="0.2" stroke-width="2"/>
+    </symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></symbol>
+    <symbol id="i-wire" viewBox="0 0 64 28"><path d="M4 9h50m-8-6 8 6-8 6M60 19H10m8-6-8 6 8 6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  </defs>
+</svg>
+
+<header class="wrap top">
+  <a class="brand" href="#inicio">
+    <svg viewBox="0 0 34 34" aria-hidden="true"><circle cx="11" cy="17" r="8.5" fill="none" stroke="#c79a2e" stroke-width="3.4"/><circle cx="11" cy="17" r="2.6" fill="#c79a2e"/><path d="M19.5 17H32v5h-3v-3h-2.5v4H23v-4h-3.5" fill="#c79a2e"/></svg>
+    Arrecife Llaves
+  </a>
+  <p class="top-note">Propuesta de romelio<br>diciembre 2026</p>
+</header>
+
+<main id="inicio">
+
+<section class="wrap hero" aria-labelledby="titulo">
+  <div class="hero-tag hang">
+    <svg class="hook" aria-hidden="true"><use href="#i-hook"/></svg>
+    <div class="ring" aria-hidden="true"></div>
+    <div class="tag">
+      <div class="tag-paper">
+        <h1 id="titulo">Un ayudante para la oficina del taller</h1>
+        <p class="hero-sub">Prepara los WhatsApp, lee las facturas de los proveedores y avisa de las llaves que faltan. Sin cuotas, en el ordenador del taller, y <strong>Sage 50 sigue igual.</strong></p>
+        <div class="hero-actions">
+          <a class="btn" href="#demo">Probar cómo funciona</a>
+          <a class="btn btn--light btn--plain only-wide" href="#preguntas">Preguntas</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <figure class="hero-key" aria-labelledby="key-cap">
+    <svg class="key-svg" id="key" viewBox="0 0 200 480" role="img" aria-label="Una llave de latón colgada de un gancho, tallándose en la máquina de duplicar">
+      <defs>
+        <linearGradient id="brass" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#f6dc8c"/>
+          <stop offset="0.45" stop-color="#c79a2e"/>
+          <stop offset="1" stop-color="#8a6614"/>
+        </linearGradient>
+        <clipPath id="cutDone"><rect id="cutRect" x="0" y="0" width="420" height="200"/></clipPath>
+        <clipPath id="cutTodo"><rect id="todoRect" x="420" y="0" width="0" height="200"/></clipPath>
+      </defs>
+      <circle cx="100" cy="14" r="6" fill="#0b2236"/>
+      <g transform="translate(200 48) rotate(90)">
+        <circle cx="70" cy="100" r="52" fill="url(#brass)"/>
+        <circle cx="70" cy="100" r="44" fill="none" stroke="#8a6614" stroke-width="1.5" opacity="0.5"/>
+        <circle cx="52" cy="100" r="14" fill="#12324f"/>
+        <g clip-path="url(#cutDone)">
+          <path d="M118 84L142 84L150 74L392 74Q404 74 410 84L414 100L404 118L392 130L376 130L368 118L360 130L340 130L330 112L320 130L300 130L292 120L284 130L262 130L252 110L242 130L222 130L214 120L206 130L186 130L176 114L166 130L150 130L150 118L128 118L128 106L118 106Z" fill="url(#brass)" stroke="#8a6614" stroke-width="1.2" stroke-linejoin="round"/>
+          <path d="M156 92H396" stroke="#8a6614" stroke-width="2.4" opacity="0.6"/>
+          <path d="M156 100H380" stroke="#fff3c4" stroke-width="1.8" opacity="0.55"/>
+        </g>
+        <g clip-path="url(#cutTodo)">
+          <path d="M118 84L142 84L150 74L392 74Q404 74 410 84L414 100L404 118L392 130L150 130L150 118L128 118L128 106L118 106Z" fill="#c4cad1" stroke="#7c858f" stroke-width="1.2"/>
+        </g>
+        <g id="cutter" transform="translate(420 0)" opacity="0">
+          <circle cx="0" cy="160" r="26" fill="#9aa2ab" stroke="#5f6870" stroke-width="2"/>
+          <circle cx="0" cy="160" r="6" fill="#3c444c"/>
+          <path d="M-24 150l-6-6M-26 162h-9M-20 176l-7 6" stroke="#f1d27a" stroke-width="2.4" stroke-linecap="round"/>
+        </g>
+      </g>
+      <path d="M100 14V108a9 9 0 0 0 18 0v-10" fill="none" stroke="#c4cad1" stroke-width="4" stroke-linecap="round"/>
+    </svg>
+    <figcaption id="key-cap" class="key-caption">Como una llave hecha a medida: se adapta a vuestro Sage y a cómo trabaja mamá, no al revés.</figcaption>
+  </figure>
+</section>
+
+<section class="wrap section" aria-labelledby="h-nocambia">
+  <div class="section-head">
+    <h2 class="stamp" id="h-nocambia">Lo que no cambia</h2>
+    <p class="lede">Lo primero, para estar tranquilos: el ayudante se adapta a vosotros.</p>
+  </div>
+  <div class="rail" aria-hidden="true"></div>
+  <div class="keepers">
+    <div class="hang"><svg class="hook" aria-hidden="true"><use href="#i-hook"/></svg><div class="ring" aria-hidden="true"></div>
+      <div class="tag tag--white"><div class="tag-paper"><h3>Sage 50 manda</h3><p>Se cobra y se factura igual: tickets pequeños y facturas A4. El ayudante solo <em>mira</em> lo que hay en Sage, nunca lo toca por su cuenta.</p></div></div></div>
+    <div class="hang"><svg class="hook" aria-hidden="true"><use href="#i-hook"/></svg><div class="ring" aria-hidden="true"></div>
+      <div class="tag tag--white"><div class="tag-paper"><h3>Mismos nombres</h3><p>Cada llave se llama como en Sage, con su mismo código. No hay nada nuevo que aprenderse.</p></div></div></div>
+    <div class="hang"><svg class="hook" aria-hidden="true"><use href="#i-hook"/></svg><div class="ring" aria-hidden="true"></div>
+      <div class="tag tag--pen"><div class="tag-paper"><h3>Mamá decide</h3><p>La IA solo escribe borradores. <span class="hand">Ningún mensaje sale sin que mamá pulse «Enviar».</span></p></div></div></div>
+    <div class="hang"><svg class="hook" aria-hidden="true"><use href="#i-hook"/></svg><div class="ring" aria-hidden="true"></div>
+      <div class="tag tag--white"><div class="tag-paper"><h3>Todo en el taller</h3><p>La IA piensa dentro del ordenador de la oficina. Las facturas y el stock no se suben a ninguna web de IA.</p></div></div></div>
+  </div>
+</section>
+
+<section class="wrap section" id="demo" aria-labelledby="h-demo">
+  <div class="section-head">
+    <h2 class="stamp" id="h-demo">Probadlo aquí mismo</h2>
+    <p class="lede">Tres llaves, tres trabajos. Tocad una y probad. Las tres comparten el mismo stock de ejemplo: si «cobráis» o «leéis» una factura, cambia en todas.</p>
+  </div>
+
+  <div class="demo-board">
+    <div class="keyring" role="tablist" aria-label="Partes del ayudante">
+      <button role="tab" id="tab-wa" data-key="wa" aria-controls="p-wa" aria-selected="true"><svg class="tab-hook" aria-hidden="true"><use href="#i-hook"/></svg><svg class="tab-key" aria-hidden="true"><use href="#i-key"/></svg><span class="k-name">WhatsApp</span><span class="k-sub">Borradores para mamá</span></button>
+      <button role="tab" id="tab-stock" data-key="stock" aria-controls="p-stock" aria-selected="false" tabindex="-1"><svg class="tab-hook" aria-hidden="true"><use href="#i-hook"/></svg><svg class="tab-key" aria-hidden="true"><use href="#i-key"/></svg><span class="k-name">Stock</span><span class="k-sub">Qué queda y qué pedir</span></button>
+      <button role="tab" id="tab-fact" data-key="fact" aria-controls="p-fact" aria-selected="false" tabindex="-1"><svg class="tab-hook" aria-hidden="true"><use href="#i-hook"/></svg><svg class="tab-key" aria-hidden="true"><use href="#i-key"/></svg><span class="k-name">Facturas</span><span class="k-sub">De los proveedores</span></button>
+    </div>
+
+    <!-- WhatsApp -->
+    <div class="panel" role="tabpanel" id="p-wa" aria-labelledby="tab-wa">
+      <div class="panel-head"><h3>Mensajes de clientes</h3><span class="sample">Datos de ejemplo</span></div>
+      <div class="panel-body wa-grid">
+        <ul class="chats" id="chats" aria-label="Conversaciones"></ul>
+        <div>
+          <div class="convo" id="convo" aria-live="polite"></div>
+          <div class="draft" id="draft">
+            <div class="draft-head"><strong>Borrador de la IA</strong><span>Mamá lo puede cambiar antes de enviarlo</span></div>
+            <label class="visually-hidden" for="draft-text">Texto del borrador</label>
+            <textarea id="draft-text" rows="5"></textarea>
+            <div class="ticket" id="draft-sources" aria-label="De dónde ha sacado los datos"></div>
+            <div class="draft-actions">
+              <button class="btn btn--pen" id="send">Enviar</button>
+              <button class="btn btn--light btn--small btn--plain" id="other">Escribir otra</button>
+              <button class="btn btn--light btn--small btn--plain" id="shorter">Más corta</button>
+            </div>
+            <p class="sent-note" id="sent-note" aria-live="polite"></p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Stock -->
+    <div class="panel" role="tabpanel" id="p-stock" aria-labelledby="tab-stock" hidden>
+      <div class="panel-head"><h3>Stock, leído de Sage</h3><span class="sample">Datos de ejemplo</span></div>
+      <div class="panel-body stock-grid">
+        <div class="sage-ticket" style="grid-area:ticket">
+          <div class="t-head"><span>En Sage 50</span><span>Ticket</span></div>
+          <div class="t-line"><span id="sale-name">—</span><span>×1</span></div>
+          <p class="t-note">Mamá cobra como siempre. El ayudante ve la venta y resta la llave.</p>
+          <button class="btn btn--small" id="sell">Cobrar este ticket</button>
+        </div>
+        <div style="grid-area:list">
+          <label class="search">Buscar una llave
+            <input type="search" id="search" placeholder="Ibiza, Corsa, pila…" autocomplete="off">
+          </label>
+          <ul class="stock-list" id="stock-list" aria-live="polite"></ul>
+        </div>
+        <div style="grid-area:shop">
+          <div class="shopping" aria-labelledby="h-shop">
+            <h4 id="h-shop">Lista de la compra</h4>
+            <ul id="shopping" aria-live="polite"></ul>
+          </div>
+          <p style="margin:12px 0 0"><button class="btn btn--light btn--small btn--plain" id="reset">Volver al ejemplo inicial</button></p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Facturas -->
+    <div class="panel" role="tabpanel" id="p-fact" aria-labelledby="tab-fact" hidden>
+      <div class="panel-head"><h3>Factura de proveedor</h3><span class="sample">Datos de ejemplo</span></div>
+      <div class="panel-body fact-grid">
+        <div>
+          <div class="invoice" id="invoice">
+            <div class="scanline" aria-hidden="true"></div>
+            <div class="inv-head"><span>[PROVEEDOR 1]</span><span>FACTURA</span></div>
+            <div class="bar" style="width:62%"></div>
+            <div class="bar" style="width:44%"></div>
+            <ol id="inv-lines"></ol>
+            <div class="inv-total"><span>Total</span><span>[TOTAL] €</span></div>
+          </div>
+          <p class="invoice-name">foto_factura.jpg · hecha con el móvil</p>
+        </div>
+        <div>
+          <p class="fact-placeholder" id="fact-hint">Mamá hace una foto a la factura (o arrastra el PDF). La IA la lee en el ordenador del taller y empareja cada línea con el artículo que ya tenéis en Sage.</p>
+          <ul class="matches" id="matches" aria-live="polite"></ul>
+          <div class="draft-actions">
+            <button class="btn" id="read">Leer la factura</button>
+            <button class="btn btn--pen" id="approve" disabled>Todo bien: preparar para Sage</button>
+          </div>
+          <p class="fact-status" id="fact-status" aria-live="polite"></p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="wrap section" aria-labelledby="h-dia">
+  <div class="section-head">
+    <h2 class="stamp" id="h-dia">Un día cualquiera</h2>
+  </div>
+  <div class="day">
+    <div class="day-step"><span class="day-time">9:40</span><p><strong>Escribe un cliente</strong><span>El borrador ya está hecho cuando mamá abre el mensaje. Lo lee, lo cambia si quiere y lo envía.</span></p></div>
+    <div class="day-step"><span class="day-time">11:15</span><p><strong>Llega el pedido</strong><span>Foto a la factura del proveedor. Se revisan las líneas y entran en Sage como compra.</span></p></div>
+    <div class="day-step"><span class="day-time">17:30</span><p><strong>Se cobra un duplicado</strong><span>Ticket en Sage, como siempre. La llave se resta sola y, si baja del mínimo, se apunta en la lista.</span></p></div>
+    <div class="day-step"><span class="day-time">Vie.</span><p><strong>Se acabó contar a mano</strong><span>La lista de la compra ya está hecha. Basta con un repaso de vez en cuando para cuadrar.</span></p></div>
+  </div>
+</section>
+
+<section class="wrap section" aria-labelledby="h-conecta">
+  <div class="section-head">
+    <h2 class="stamp" id="h-conecta">Cómo se conecta</h2>
+  </div>
+  <div class="wiring">
+    <div class="node hang"><svg class="hook" aria-hidden="true"><use href="#i-hook"/></svg><div class="ring" aria-hidden="true"></div><div class="tag tag--white"><div class="tag-paper"><strong>WhatsApp</strong><span>los mensajes de clientes</span></div></div></div>
+    <div class="wire" aria-hidden="true"><svg><use href="#i-wire"/></svg></div>
+    <div class="node node--core hang"><svg class="hook" aria-hidden="true"><use href="#i-hook"/></svg><div class="ring" aria-hidden="true"></div><div class="tag"><div class="tag-paper"><strong>El ayudante</strong><span>en el ordenador de la oficina, con la IA dentro</span></div></div></div>
+    <div class="wire" aria-hidden="true"><svg><use href="#i-wire"/></svg></div>
+    <div class="node hang"><svg class="hook" aria-hidden="true"><use href="#i-hook"/></svg><div class="ring" aria-hidden="true"></div><div class="tag tag--white"><div class="tag-paper"><strong>Sage 50</strong><span>artículos, stock, ventas y compras</span></div></div></div>
+  </div>
+  <div class="wire-notes">
+    <p><strong>Con Sage:</strong> el ayudante solo lee. Las compras se le pasan a Sage con un archivo que mamá importa, nunca por la puerta de atrás.</p>
+    <p><strong>Con WhatsApp:</strong> por la conexión oficial de WhatsApp para empresas. Nada de trucos que puedan bloquear el número.</p>
+  </div>
+</section>
+
+<section class="wrap section" aria-labelledby="h-coste">
+  <div class="section-head">
+    <h2 class="stamp" id="h-coste">Cuánto cuesta</h2>
+    <p class="lede">La idea era no pagar cuotas. Así queda:</p>
+  </div>
+  <div class="plates">
+    <div class="hang"><svg class="hook" aria-hidden="true"><use href="#i-hook"/></svg><div class="ring" aria-hidden="true"></div><div class="plate"><div class="num">0 €</div><h3>Programas e IA</h3><p>Todo gratuito, y la IA funciona en el ordenador. No hay suscripciones ni se paga por uso.</p></div></div>
+    <div class="hang"><svg class="hook" aria-hidden="true"><use href="#i-hook"/></svg><div class="ring" aria-hidden="true"></div><div class="plate plate--nickel"><div class="num">1.000</div><h3>Respuestas de WhatsApp gratis al mes</h3><p>Desde el 1 de octubre de 2026, WhatsApp cobra a partir de la 1.001 de cada mes. Un taller no llega a tantas. <a href="https://developers.facebook.com/documentation/business-messaging/whatsapp/pricing" rel="noopener">Ver precios de Meta</a></p></div></div>
+    <div class="hang"><svg class="hook" aria-hidden="true"><use href="#i-hook"/></svg><div class="ring" aria-hidden="true"></div><div class="plate plate--nickel"><div class="num">1 vez</div><h3>Un recuento al empezar</h3><p>Se cuenta el stock una sola vez y se mete en Sage. Después lo lleva Sage solo.</p></div></div>
+    <div class="hang"><svg class="hook" aria-hidden="true"><use href="#i-hook"/></svg><div class="ring" aria-hidden="true"></div><div class="plate plate--nickel"><div class="num">¿?</div><h3>El ordenador</h3><p>Si el de la oficina no tiene tarjeta gráfica, la IA irá lenta. Puede hacer falta una de segunda mano. Sería un pago único, no una cuota.</p></div></div>
+  </div>
+</section>
+
+<section class="wrap section" aria-labelledby="h-pasos">
+  <div class="section-head">
+    <h2 class="stamp" id="h-pasos">Poco a poco, en este orden</h2>
+    <p class="lede">Cada paso funciona solo, sin esperar al siguiente. Si uno no os convence, se para ahí.</p>
+  </div>
+  <div class="rail" aria-hidden="true"></div>
+  <ol class="steps">
+    <li class="hang"><svg class="hook" aria-hidden="true"><use href="#i-hook"/></svg><div class="ring" aria-hidden="true"></div>
+      <div class="tag tag--brass"><div class="tag-paper"><span class="step-no">1</span><h3>Stock y lista de la compra</h3><p>Se activa el control de stock de Sage y una pantalla os dice qué falta.</p><p class="step-mom hand">Mamá: un recuento al principio, nada más.</p></div></div></li>
+    <li class="hang"><svg class="hook" aria-hidden="true"><use href="#i-hook"/></svg><div class="ring" aria-hidden="true"></div>
+      <div class="tag tag--brass"><div class="tag-paper"><span class="step-no">2</span><h3>Lector de facturas</h3><p>Las compras entran en Sage sin teclearlas línea a línea.</p><p class="step-mom hand">Mamá: una foto y revisar.</p></div></div></li>
+    <li class="hang"><svg class="hook" aria-hidden="true"><use href="#i-hook"/></svg><div class="ring" aria-hidden="true"></div>
+      <div class="tag tag--brass"><div class="tag-paper"><span class="step-no">3</span><h3>Borradores de WhatsApp</h3><p>Con el stock ya al día, la IA contesta con datos de verdad.</p><p class="step-mom hand">Mamá: leer y pulsar «Enviar».</p></div></div></li>
+  </ol>
+</section>
+
+<section class="wrap section" id="preguntas" aria-labelledby="h-faq">
+  <div class="section-head">
+    <h2 class="stamp" id="h-faq">Lo que os estaréis preguntando</h2>
+  </div>
+  <div class="faq hang"><svg class="hook" aria-hidden="true"><use href="#i-hook"/></svg><div class="ring" aria-hidden="true"></div><div class="tag tag--white"><div class="tag-paper faq-paper">
+    <details><summary>¿Y si la IA se equivoca?<svg aria-hidden="true"><use href="#i-plus"/></svg></summary><div><p>Por eso nunca envía nada sola: mamá lee cada borrador antes. En las facturas, lo que no tiene claro lo marca en naranja para que lo revise una persona.</p></div></details>
+    <details><summary>¿Necesita internet?<svg aria-hidden="true"><use href="#i-plus"/></svg></summary><div><p>La IA piensa dentro del ordenador, sin internet. Lo que sí lo necesita es WhatsApp, para recibir y enviar los mensajes, igual que ahora.</p></div></details>
+    <details><summary>¿Nuestros datos salen del taller?<svg aria-hidden="true"><use href="#i-plus"/></svg></summary><div><p>No. Las facturas, el stock y la lista de clientes se quedan en el ordenador de la oficina. Los mensajes de WhatsApp pasan por WhatsApp, como siempre.</p></div></details>
+    <details><summary>¿Hay que cambiar cómo trabajamos?<svg aria-hidden="true"><use href="#i-plus"/></svg></summary><div><p>No. Se cobra en Sage igual y con los mismos nombres. Lo único nuevo es hacerle una foto a la factura cuando llega un pedido.</p></div></details>
+    <details><summary>¿Mamá podrá seguir usando WhatsApp en el móvil?<svg aria-hidden="true"><use href="#i-plus"/></svg></summary><div><p>Esa es la idea. Lo comprobaré con vuestro número antes de tocar nada; si hubiera algún problema, os lo cuento primero.</p></div></details>
+    <details><summary>¿Y si se estropea el ordenador?<svg aria-hidden="true"><use href="#i-plus"/></svg></summary><div><p>Sage sigue funcionando como hoy: el ayudante solo ayuda, no es imprescindible para cobrar. Lo dejaré con copias de seguridad para poder ponerlo de nuevo.</p></div></details>
+    <details><summary>¿Lo puede usar papá también?<svg aria-hidden="true"><use href="#i-plus"/></svg></summary><div><p>Sí. Es una pantalla en el ordenador del taller: cualquiera de la oficina puede mirar el stock o la lista de la compra.</p></div></details>
+  </div></div></div>
+</section>
+
+<section class="wrap section" id="necesito" aria-labelledby="h-necesito">
+  <div class="section-head">
+    <h2 class="stamp" id="h-necesito">Lo que necesito de vosotros</h2>
+    <p class="lede">Con esto termino el diseño y empezamos por el paso 1. Podéis ir marcando lo que ya tengáis.</p>
+  </div>
+  <div class="needs-wrap">
+    <div class="needs hang"><svg class="hook" aria-hidden="true"><use href="#i-hook"/></svg><div class="ring" aria-hidden="true"></div>
+      <div class="tag tag--pen"><div class="tag-paper">
+        <ul>
+          <li><label><input type="checkbox" data-need="pc"><span>Ver el ordenador de la oficina: el modelo y si tiene tarjeta gráfica.</span></label></li>
+          <li><label><input type="checkbox" data-need="sage"><span>Saber qué versión de Sage 50 tenéis.</span></label></li>
+          <li><label><input type="checkbox" data-need="articulos"><span>Si en Sage están dados de alta todos los artículos, o solo algunos.</span></label></li>
+          <li><label><input type="checkbox" data-need="facturas"><span>Unas cuantas facturas de proveedores para probar el lector.</span></label></li>
+          <li><label><input type="checkbox" data-need="wa"><span>Que mamá me enseñe cómo usa el WhatsApp Business del taller.</span></label></li>
+        </ul>
+        <p class="needs-note hand">Se queda guardado en este móvil.</p>
+      </div></div>
+    </div>
+    <div class="reply hang"><svg class="hook" aria-hidden="true"><use href="#i-hook"/></svg><div class="ring" aria-hidden="true"></div>
+      <div class="tag"><div class="tag-paper">
+        <h3>¿Qué os parece?</h3>
+        <p>Contestadme por WhatsApp con lo que sea: dudas, cosas que cambiaríais o un «adelante».</p>
+        <a class="btn btn--pen" id="reply" href="https://wa.me/?text=Romelio%2C%20he%20visto%20lo%20del%20ayudante%20del%20taller.%20">Contestar a romelio</a>
+      </div></div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="wrap foot">
+  <span>Arrecife Llaves · Argana Alta, Lanzarote</span>
+  <span>Es una propuesta. Las pantallas usan datos de ejemplo.</span>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="js/app.js" defer></script>
+</body>
+</html>
